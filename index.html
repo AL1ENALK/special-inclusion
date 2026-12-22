@@ -231,6 +231,13 @@ form{display:grid;gap:14px}
   border:1.5px solid var(--line);border-radius:var(--r-sm);padding:.65em .9em;min-height:50px;
 }
 .field textarea{min-height:96px;resize:vertical}
+/* iPhone: its own date box ignores the width we set and shows nothing until a date is picked */
+@supports (-webkit-touch-callout:none){
+  .field input[type="date"]{-webkit-appearance:none;appearance:none;display:flex;align-items:center;min-width:0;max-width:100%;text-align:left}
+  .field input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
+  .field input[type="date"].empty::before{content:"Pick a date";color:var(--ink-2);white-space:nowrap;flex:none}
+  .field input[type="date"].empty::-webkit-date-and-time-value{width:0;min-width:0;overflow:hidden}
+}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--act);outline:2px solid var(--act);outline-offset:-1px}
 .field [aria-invalid="true"]{border-color:var(--bad)}
 .err{color:var(--bad);font-weight:600;font-size:.95rem}
@@ -657,6 +664,7 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
       tip.hidden = false;
     } else { tip.hidden = true; }
 
+    $('o-date').classList.toggle('empty', !$('o-date').value);
     $('addr').hidden = h === 'pickup';
     $('po-field').hidden = pay !== 'Invoice';
 
