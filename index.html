@@ -12,7 +12,8 @@
 <meta property="og:image" content="https://al1enalk.github.io/special-inclusion/img/kits-shelf-share.jpg">
 <meta property="og:url" content="https://al1enalk.github.io/special-inclusion/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FAFAF8">
+<meta name="theme-color" content="#DCEDFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B2C44" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,19 +25,20 @@
 <style>
 :root{
   color-scheme: light;
-  --ground:#FAFAF8;
+  --ground:#FFFFFF;
+  --sky:#DCEDFF; --sun:#FFECA8; --pink:#FFDDE8; --lilac:#E9E2FF; --peach:#FFE3CF;
   --surface:#FFFFFF;
-  --stage:#F1F0EC;
+  --stage:#F1EEFB;
   --ink:#1D2024;
-  --ink-2:#5B6068;
-  --line:#E5E4E0;
-  --act:#1D2024;
+  --ink-2:#4B505A;
+  --line:#D9D7E6;
+  --act:#1606AC;
   --act-ink:#FFFFFF;
   --focus:#3D6FB6;
   --bad:#C2372F;
-  --warn-bg:#FFF7E0; --warn-line:#EBD594;
+  --warn-bg:var(--sun);
   --shadow:0 1px 2px rgba(29,32,36,.05),0 8px 24px rgba(29,32,36,.06);
-  --radius:12px;
+  --radius:26px; --r-sm:14px;
   --sans:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --brand:#1606AC;
   --hand:"Caveat Brush","Marker Felt","Comic Sans MS",cursive;
@@ -44,26 +46,28 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme: dark;
-    --ground:#141518; --surface:#1C1E22; --stage:#26282D; --ink:#ECEDEF; --ink-2:#A8ACB3; --line:#2E3035;
-    --act:#ECEDEF; --act-ink:#141518; --brand:#A9A2FF; --focus:#8DB2EA; --bad:#F08A82;
-    --warn-bg:#2B2615; --warn-line:#5E5126;
+    --ground:#141518; --surface:#1E2026; --stage:#2C2A3C; --ink:#F0F0F4; --ink-2:#BDC0C9; --line:#3D3F4B;
+    --sky:#1B2C44; --sun:#463410; --pink:#422234; --lilac:#2C264A; --peach:#4A2C20;
+    --act:#B4ADFF; --act-ink:#141518; --brand:#A9A2FF; --focus:#8DB2EA; --bad:#F08A82;
+    --warn-bg:var(--sun);
     --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
   }
 }
 :root[data-theme="dark"]{
   color-scheme: dark;
-  --ground:#141518; --surface:#1C1E22; --stage:#26282D; --ink:#ECEDEF; --ink-2:#A8ACB3; --line:#2E3035;
-  --act:#ECEDEF; --act-ink:#141518; --brand:#A9A2FF; --focus:#8DB2EA; --bad:#F08A82;
-  --warn-bg:#2B2615; --warn-line:#5E5126;
+  --ground:#141518; --surface:#1E2026; --stage:#2C2A3C; --ink:#F0F0F4; --ink-2:#BDC0C9; --line:#3D3F4B;
+    --sky:#1B2C44; --sun:#463410; --pink:#422234; --lilac:#2C264A; --peach:#4A2C20;
+  --act:#B4ADFF; --act-ink:#141518; --brand:#A9A2FF; --focus:#8DB2EA; --bad:#F08A82;
+  --warn-bg:var(--sun);
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
 }
 
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
 body{
-  margin:0;background:var(--ground);color:var(--ink);
+  margin:0;overflow-x:clip;background:var(--ground);color:var(--ink);
   font-family:var(--sans);font-size:1.0625rem;line-height:1.65;
   padding-inline:max(16px,env(safe-area-inset-left,0px));
 }
@@ -72,6 +76,7 @@ a{color:var(--ink);text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
 h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
 h1{font-size:clamp(2.25rem,5vw,3.4rem);letter-spacing:-.025em}
+h1,h2{color:var(--brand)}
 h2{font-size:clamp(1.6rem,3.2vw,2.15rem);letter-spacing:-.02em}
 h3{font-size:1.15rem;letter-spacing:-.01em}
 p{margin:0}
@@ -85,7 +90,7 @@ p,li,dd{text-wrap:pretty}
 
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:.55em;
-  min-height:50px;padding:.7em 1.3em;border-radius:8px;border:0;
+  min-height:52px;padding:.7em 1.4em;border-radius:var(--r-sm);border:0;
   font:inherit;font-weight:600;font-size:1.02rem;text-decoration:none;cursor:pointer;
   background:var(--act);color:var(--act-ink);transition:opacity .15s;
 }
@@ -95,8 +100,20 @@ p,li,dd{text-wrap:pretty}
 .text-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
 .text-link:hover{text-decoration-thickness:2.5px}
 
+/* colour bands: full width, soft wavy edges */
+.band{position:relative;isolation:isolate}
+.band::before{
+  content:"";position:absolute;z-index:-1;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);background:var(--band);
+  --t:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='24' viewBox='0 0 240 24' preserveAspectRatio='none'%3E%3Cpath d='M0 24V12C40 0 80 0 120 12S200 24 240 12V24Z'/%3E%3C/svg%3E");--b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='24' viewBox='0 0 240 24' preserveAspectRatio='none'%3E%3Cpath d='M0 0V12C40 24 80 24 120 12S200 0 240 12V0Z'/%3E%3C/svg%3E");
+  -webkit-mask:var(--t) 50% 0/240px 24px repeat-x,var(--b) 50% 100%/240px 24px repeat-x,linear-gradient(#000 0 0) 50% 50%/100% calc(100% - 46px) no-repeat;
+  mask:var(--t) 50% 0/240px 24px repeat-x,var(--b) 50% 100%/240px 24px repeat-x,linear-gradient(#000 0 0) 50% 50%/100% calc(100% - 46px) no-repeat;
+}
+.hero.band{--band:var(--sky)}.hero.band::before{top:-160px}
+#for{--band:var(--sun)}#order{--band:var(--lilac)}footer{--band:var(--sky)}
+footer.band::before{-webkit-mask:var(--t) 50% 0/240px 24px repeat-x,linear-gradient(#000 0 0) 50% 100%/100% calc(100% - 23px) no-repeat;mask:var(--t) 50% 0/240px 24px repeat-x,linear-gradient(#000 0 0) 50% 100%/100% calc(100% - 23px) no-repeat}
+
 /* header */
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:16px;flex-wrap:wrap}
+.top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:16px;flex-wrap:wrap}
 .brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--hand);font-size:1.75rem;line-height:1;color:var(--brand);text-decoration:none}
 .brand img{width:44px;height:auto;flex:none}
 .top nav{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap}
@@ -114,33 +131,38 @@ p,li,dd{text-wrap:pretty}
 .price-line b{font-size:1.5rem;font-weight:600}
 .price-line small{font-size:.98rem;color:var(--ink-2)}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
-.cutout{width:calc(100% * 768 / 720);max-width:none;margin:calc(100% * -12 / 720) calc(100% * -24 / 720) calc(100% * -68 / 720)}
-.hero figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:var(--stage)}
-.hero figure img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.pouches{background:var(--peach);border-radius:var(--radius);padding:clamp(20px,3vw,32px)}
+.pouches img{width:100%;border-radius:16px;box-shadow:0 2px 4px rgba(20,22,26,.12),0 10px 22px rgba(20,22,26,.16)}
+.pouches img + img{width:86%}
+.pouches figcaption{text-align:center;text-wrap:balance}
+.hero figure{margin:0;border-radius:var(--radius);overflow:hidden;border:8px solid var(--surface);box-shadow:var(--shadow);background:var(--surface)}
+.hero figure img{width:100%;border-radius:18px;aspect-ratio:3/2;object-fit:cover}
 @media (max-width:860px){.hero{grid-template-columns:1fr}.hero figure{order:-1}}
 
-section{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
+section{padding-block:clamp(60px,8vw,100px)}
 .sec-head{display:grid;gap:12px;margin-bottom:clamp(28px,4vw,44px);max-width:46em}
 
 /* what's inside */
 .inside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:grid}
-.item .stage{margin:0;overflow:hidden;background:var(--stage);display:grid;place-items:center;padding:clamp(20px,3vw,32px)}
+.item{background:var(--c);border-radius:var(--radius);display:grid}
+.item:nth-child(1){--c:var(--sun)}.item:nth-child(2){--c:var(--lilac)}.item:nth-child(3){--c:var(--sky)}.item:nth-child(4){--c:var(--pink)}.item:nth-child(5){--c:var(--peach)}.item:nth-child(6){--c:var(--sky)}
+.item .stage{margin:0;display:grid;place-items:center;padding:clamp(20px,3vw,32px)}
 .item .body{display:grid;gap:12px;align-content:center;padding:clamp(22px,3vw,34px)}
 .item .body > p{color:var(--ink-2)}
 .item.wide{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
 .item.wide.flip .stage{order:2}
-.chart-img{max-height:440px;width:auto;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.12)}
-.card-img{border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.12)}
+.chart-img{max-height:440px;width:auto;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.12)}
+.card-img{border-radius:var(--r-sm);box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.12)}
 .tubes{width:min(100% + 28px,428px);max-width:none;margin:-8px -14px -20px}
 .item.side .stage.lineup{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:end;gap:20px 26px;--k:1}
 .item.side .stage.lineup img{max-height:none;max-width:none;height:calc((var(--h) + 28)*var(--k)*1px);margin:calc(var(--k)*-8px) calc(var(--k)*-14px) calc(var(--k)*-20px)}
 .stage.lineup i{flex-basis:100%;height:0;margin-top:-20px}
 .item.side .stage.strips{align-content:center;gap:22px}
-.item.side .stage.strips img{max-height:none;width:min(100%,400px);border-radius:10px;box-shadow:0 1px 3px rgba(20,22,26,.16),0 6px 14px rgba(20,22,26,.16)}
+.item.side .stage.strips img{max-height:none;width:min(100%,400px);border-radius:var(--r-sm);box-shadow:0 1px 3px rgba(20,22,26,.16),0 6px 14px rgba(20,22,26,.16)}
 .item.side{grid-template-rows:auto 1fr}
 .item.side .body{align-content:start}
-.item.side .stage{min-height:290px}
+.item.side .stage{min-height:270px;padding-bottom:4px}
+.item.side .body{padding-top:20px}
 .item.side .stage.lineup{min-height:380px}
 .item.side .stage img{max-height:200px;width:auto}
 @media (max-width:560px){.item.side .stage{min-height:240px}.item.side .stage.lineup{--k:.86;gap:18px 14px;min-height:320px}}
@@ -153,12 +175,13 @@ section{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
 .kit-list li{color:var(--ink-2)}
 .kit-list b{color:var(--ink);font-weight:600}
 .kit-list.nums{gap:6px;font-variant-numeric:tabular-nums}
-.note{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);color:var(--ink-2);max-width:52em}
+.note{margin-top:32px;color:var(--ink-2);max-width:52em}
 .note b{color:var(--ink);font-weight:600}
 .using{margin-top:clamp(36px,5vw,52px);display:grid;gap:18px}
 .steps{list-style:none;counter-reset:step;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 36px}
-.steps li{counter-increment:step;display:grid;grid-template-columns:28px 1fr;gap:10px;color:var(--ink-2)}
-.steps li::before{content:counter(step);font-size:1.5rem;font-weight:600;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.steps li{counter-increment:step;display:grid;grid-template-columns:44px 1fr;gap:14px;color:var(--ink-2)}
+.steps li::before{content:counter(step);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sun);font-size:1.25rem;font-weight:600;color:var(--ink)}
+.steps li:nth-child(2)::before{background:var(--pink)}.steps li:nth-child(3)::before{background:var(--sky)}
 .steps b{color:var(--ink);font-weight:600;display:block}
 @media (max-width:900px){
   .inside{grid-template-columns:1fr}
@@ -169,8 +192,9 @@ section{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
 }
 
 /* where they help */
-.places{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
-.places li{padding-block:16px;border-top:1px solid var(--line)}
+.places{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 32px}
+.places li{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:center}
+.places img{width:76px;height:76px;object-fit:contain}
 .places b{display:block;font-weight:600}
 .places span{color:var(--ink-2);font-size:.97rem}
 @media (max-width:860px){.places{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -179,45 +203,46 @@ section{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
 /* pricing */
 .pricing{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,56px);align-items:center}
 .tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.tier{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--surface);display:grid;gap:4px}
+.tier{border-radius:var(--radius);padding:24px;background:var(--pink);display:grid;gap:4px}
+.tier + .tier{background:var(--sky)}
 .tier .amt{font-size:2.6rem;font-weight:600;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .tier .amt small{font-size:1rem;font-weight:400;color:var(--ink-2);letter-spacing:0}
 .tier .qty{font-weight:600}
 .pricing .after{margin-top:20px;display:grid;gap:18px;justify-items:start}
-.pricing figure{margin:0;display:grid;gap:12px;justify-items:center}
-.pricing figure img{max-height:520px;width:auto}
-@media (max-width:860px){.pricing{grid-template-columns:1fr}.pricing figure img{max-height:420px}}
+.pricing figure{margin:0;display:grid;gap:22px;justify-items:center}
+@media (max-width:860px){.pricing{grid-template-columns:1fr}.pouches{max-width:520px}}
 @media (max-width:340px){.tiers{grid-template-columns:1fr}}
 
 /* checkout */
 .checkout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,48px);align-items:start}
 form{display:grid;gap:14px}
-.step{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:clamp(20px,3vw,28px);margin:0;display:grid;gap:18px;min-width:0}
-.step legend{float:left;width:100%;padding:0;font-size:1.2rem;font-weight:600;display:flex;gap:12px;align-items:baseline}
-.step legend .n{color:var(--ink-2);font-variant-numeric:tabular-nums}
+.step{border:0;border-radius:var(--radius);background:var(--surface);padding:clamp(20px,3vw,30px);margin:0;display:grid;gap:18px;min-width:0}
+.step-h{font-size:1.2rem;font-weight:600;display:flex;gap:12px;align-items:center}
+.step-h .n{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--sun);font-size:1.1rem}
+.step:nth-child(2) .n{background:var(--pink)}.step:nth-child(3) .n{background:var(--sky)}.step:nth-child(4) .n{background:var(--peach)}
 .field{display:grid;gap:7px;min-width:0}
 .field label{font-weight:600}
 .opt{font-weight:400;color:var(--ink-2)}
 .hint{font-size:.95rem;color:var(--ink-2)}
 .field input,.field select,.field textarea{
   width:100%;font:inherit;color:var(--ink);background:var(--surface);
-  border:1.5px solid var(--line);border-radius:8px;padding:.65em .8em;min-height:50px;
+  border:1.5px solid var(--line);border-radius:var(--r-sm);padding:.65em .9em;min-height:50px;
 }
 .field textarea{min-height:96px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink);outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--act);outline:2px solid var(--act);outline-offset:-1px}
 .field [aria-invalid="true"]{border-color:var(--bad)}
 .err{color:var(--bad);font-weight:600;font-size:.95rem}
 .row{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .row.addr{grid-template-columns:minmax(0,2fr) minmax(0,.8fr) minmax(0,1fr)}
 @media (max-width:560px){.row,.row.addr{grid-template-columns:1fr}}
 .qty-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
-.stepper{display:inline-flex;align-items:stretch;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.stepper{display:inline-flex;align-items:stretch;border:1.5px solid var(--line);border-radius:var(--r-sm);overflow:hidden;background:var(--surface)}
 .stepper button{width:48px;min-height:48px;border:0;background:var(--stage);color:var(--ink);font:inherit;font-size:1.35rem;font-weight:600;cursor:pointer}
 .stepper button:hover{opacity:.8}
 .field .stepper input{width:86px;border:0;border-inline:1.5px solid var(--line);border-radius:0;min-height:48px;padding:0;background:var(--surface);color:var(--ink);font:inherit;font-weight:600;font-size:1.2rem;text-align:center;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
 .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .each{color:var(--ink-2);font-variant-numeric:tabular-nums}
-.tip{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:8px;padding:12px 14px;font-size:.97rem}
+.tip{background:var(--warn-bg);border-radius:var(--r-sm);padding:12px 14px;font-size:.97rem}
 .choices{display:grid}
 .choice{display:grid;grid-template-columns:22px 1fr;gap:2px 12px;align-items:start;padding-block:14px;border-top:1px solid var(--line);cursor:pointer}
 .choice:first-child{border-top:0;padding-top:2px}
@@ -226,7 +251,7 @@ form{display:grid;gap:14px}
 .choice span{grid-column:2;color:var(--ink-2);font-size:.95rem}
 .sub-fields{display:grid;gap:16px;padding-top:18px;border-top:1px solid var(--line)}
 
-.summary{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3vw,26px);display:grid;gap:16px}
+.summary{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);background:var(--surface);border-radius:var(--radius);padding:clamp(20px,3vw,28px);display:grid;gap:16px}
 .summary dl{margin:0;display:grid;gap:12px}
 .summary dl div{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
 .summary dt{color:var(--ink-2)}
@@ -239,7 +264,7 @@ form{display:grid;gap:14px}
 .status{font-weight:600;min-height:1.5em}
 details{border-top:1px solid var(--line);padding-top:4px}
 summary{cursor:pointer;font-weight:600;font-size:1rem;padding-block:9px}
-.msg{margin:12px 0 0;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:.95rem;background:var(--ground);border-radius:8px;padding:14px;border:1px solid var(--line);max-height:360px;overflow:auto}
+.msg{margin:12px 0 0;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:.95rem;background:var(--ground);border-radius:var(--r-sm);padding:14px;border:1px solid var(--line);max-height:360px;overflow:auto}
 @media (max-width:900px){.checkout{grid-template-columns:1fr}.summary{position:static}}
 
 /* policies */
@@ -247,11 +272,12 @@ summary{cursor:pointer;font-weight:600;font-size:1rem;padding-block:9px}
 .policies div{padding-block:20px;border-top:1px solid var(--line);display:grid;gap:6px}
 .policies dt{font-weight:600;font-size:1.08rem}
 .policies dd{margin:0;color:var(--ink-2)}
-.policies .safety{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--radius);padding:18px 20px;margin-top:16px}
+.policies .safety{background:var(--warn-bg);border:0;border-radius:var(--radius);padding:22px 24px;margin-top:20px;align-content:start}
+.policies .safety + .safety{background:var(--pink)}
 .policies .safety dd{color:var(--ink)}
 @media (max-width:760px){.policies{grid-template-columns:1fr}}
 
-footer{border-top:1px solid var(--line);padding-block:40px calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:end}
+footer{padding-block:64px calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:end}
 footer .about{display:flex;align-items:center;gap:20px;max-width:560px}
 footer .about img{width:96px;height:auto;flex:none}
 footer .about p{color:var(--ink-2)}
@@ -276,7 +302,7 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
   </header>
 
   <main id="main">
-    <div class="hero">
+    <div class="hero band">
       <div class="hero-text">
         <h1>Calming kits for big feelings.</h1>
         <p class="lede">Each pouch is packed by hand with fidget toys, stickers and an “I&nbsp;am feeling…” chart. A child with special needs gets something to hold and an easy way to show how they feel.</p>
@@ -390,17 +416,17 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
       </div>
     </section>
 
-    <section id="for" aria-labelledby="for-h">
+    <section id="for" class="band" aria-labelledby="for-h">
       <div class="sec-head">
         <h2 id="for-h">Keep one anywhere a child might get overwhelmed</h2>
       </div>
       <ul class="places">
-        <li><b>Classrooms</b><span>Resource rooms, calm corners and field trips</span></li>
-        <li><b>Waiting rooms</b><span>Doctor, dentist and therapy offices</span></li>
-        <li><b>Counselors and advocates</b><span>For kids going through something hard</span></li>
-        <li><b>Car rides and travel</b><span>Long drives, flights and new places</span></li>
-        <li><b>Loud, busy events</b><span>Games, church, concerts and crowds</span></li>
-        <li><b>Gifts and donations</b><span>Give a set to a school, shelter or clinic</span></li>
+        <li><img src="img/squishy-octopus-blue.webp?v=804eff68" width="382" height="366" loading="lazy" alt=""><div><b>Classrooms</b><span>Resource rooms, calm corners and field trips</span></div></li>
+        <li><img src="img/squishy-cat.webp?v=ce761318" width="328" height="226" loading="lazy" alt=""><div><b>Waiting rooms</b><span>Doctor, dentist and therapy offices</span></div></li>
+        <li><img src="img/sticker-koala.webp?v=180f4d27" width="430" height="413" loading="lazy" alt=""><div><b>Counselors and advocates</b><span>For kids going through something hard</span></div></li>
+        <li><img src="img/sticker-duck.webp?v=e50b6e09" width="376" height="410" loading="lazy" alt=""><div><b>Car rides and travel</b><span>Long drives, flights and new places</span></div></li>
+        <li><img src="img/sticker-bee.webp?v=756fa543" width="424" height="413" loading="lazy" alt=""><div><b>Loud, busy events</b><span>Games, church, concerts and crowds</span></div></li>
+        <li><img src="img/squishy-bunny.webp?v=22c2e769" width="296" height="411" loading="lazy" alt=""><div><b>Gifts and donations</b><span>Give a set to a school, shelter or clinic</span></div></li>
       </ul>
     </section>
 
@@ -412,21 +438,22 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
           </div>
           <div class="tiers">
             <div class="tier"><span class="qty">1 to 99 kits</span><span class="amt">$6 <small>each</small></span></div>
-            <div class="tier"><span class="qty">100 kits or more</span><span class="amt">$5 <small>each</small></span></div>
+            <div class="tier"><span class="qty">100 or more</span><span class="amt">$5 <small>each</small></span></div>
           </div>
           <div class="after">
             <p class="muted">100 kits cost $500. If you need 84 or more, ordering 100 costs the same or less.</p>
             <a class="btn" href="#order">Start an order</a>
           </div>
         </div>
-        <figure>
-          <img class="cutout" src="img/kits-group.webp?v=b87f23c4" width="768" height="1224" loading="lazy" alt="Five calming kits together, in clear frosted pouches and smaller black-edged pouches.">
+        <figure class="pouches">
+          <img src="img/pouch-large.webp?v=bc4c5f9b" width="900" height="610" loading="lazy" alt="A large clear pouch with a green zipper, holding a feelings chart, stickers, a purple pop tube and a star squishy.">
+          <img src="img/pouch-small.webp?v=c50aa082" width="876" height="458" loading="lazy" alt="A small black-edged pouch with a feelings chart, a pink pop tube, a color cube and a bumpy green ball.">
           <figcaption class="small">Pouch sizes and colors vary. Every kit is the same price.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section id="order" aria-labelledby="order-h">
+    <section id="order" class="band" aria-labelledby="order-h">
       <div class="sec-head">
         <h2 id="order-h">Place an order</h2>
         <p class="lede">Fill in your order, then send it to us on Instagram. We'll reply to confirm your total and date before you pay anything.</p>
@@ -434,8 +461,8 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
 
       <div class="checkout">
         <form id="order-form" novalidate>
-          <fieldset class="step">
-            <legend><span class="n">1</span>Your kits</legend>
+          <div class="step" role="group" aria-labelledby="step-1">
+            <h3 class="step-h" id="step-1"><span class="n">1</span>Your kits</h3>
             <div class="field">
               <label for="o-qty">How many kits?</label>
               <div class="qty-row">
@@ -459,10 +486,10 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
               <label for="o-notes">Anything we should know? <span class="opt">(optional)</span></label>
               <textarea id="o-notes" name="notes" placeholder="Allergies (like latex), ages of the kids, colors you'd like…"></textarea>
             </div>
-          </fieldset>
+          </div>
 
-          <fieldset class="step">
-            <legend><span class="n">2</span>Getting your kits</legend>
+          <div class="step" role="group" aria-labelledby="step-2">
+            <h3 class="step-h" id="step-2"><span class="n">2</span>Getting your kits</h3>
             <div class="choices" role="radiogroup" aria-label="Pickup, delivery or shipping">
               <label class="choice"><input type="radio" name="handoff" id="o-pickup" value="pickup" checked><b>Pickup</b><span>Free. We'll message you a time and place.</span></label>
               <label class="choice"><input type="radio" name="handoff" id="o-delivery" value="delivery"><b>Local delivery</b><span>We'll confirm we can reach you, and any cost, before you pay.</span></label>
@@ -500,10 +527,10 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
                 <input id="o-dropoff" name="dropoff" placeholder="For example: leave at the front office">
               </div>
             </div>
-          </fieldset>
+          </div>
 
-          <fieldset class="step">
-            <legend><span class="n">3</span>Contact</legend>
+          <div class="step" role="group" aria-labelledby="step-3">
+            <h3 class="step-h" id="step-3"><span class="n">3</span>Contact</h3>
             <div class="row">
               <div class="field">
                 <label for="o-name">Your name</label>
@@ -527,10 +554,10 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
             </div>
             <p class="hint">Give us an email or a phone number, or both, so we can send your total and receipt.</p>
             <span class="err" id="o-contact-err" hidden>Add an email or a phone number so we can reach you.</span>
-          </fieldset>
+          </div>
 
-          <fieldset class="step">
-            <legend><span class="n">4</span>Payment</legend>
+          <div class="step" role="group" aria-labelledby="step-4">
+            <h3 class="step-h" id="step-4"><span class="n">4</span>Payment</h3>
             <p class="hint">Choose how you'd like to pay. Don't send money yet. We'll confirm your total first, then send you the details.</p>
             <div class="choices" role="radiogroup" aria-label="Payment method">
               <label class="choice"><input type="radio" name="pay" value="Venmo" checked><b>Venmo</b><span>To @special_inclusion, after we confirm your total.</span></label>
@@ -541,7 +568,7 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
               <label for="o-po">Purchase order number <span class="opt">(optional)</span></label>
               <input id="o-po" name="po">
             </div>
-          </fieldset>
+          </div>
         </form>
 
         <aside class="summary" aria-labelledby="sum-h">
@@ -584,7 +611,7 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
     </section>
   </main>
 
-  <footer>
+  <footer class="band">
     <div class="about">
       <img src="img/logo.webp?v=48fdeaa8" width="257" height="327" loading="lazy" alt="Special Inclusion logo: kids standing on a globe with a red heart.">
       <p><b>Special Inclusion</b>A non-profit helping people with special needs feel more comfortable in the spaces they belong.</p>
