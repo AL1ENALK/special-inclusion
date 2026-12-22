@@ -67,7 +67,7 @@
 html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
 body{
-  margin:0;overflow-x:clip;background:var(--ground);color:var(--ink);
+  margin:0;overflow-x:clip;background:var(--sky);color:var(--ink);
   font-family:var(--sans);font-size:1.0625rem;line-height:1.65;
   padding-inline:max(16px,env(safe-area-inset-left,0px));
 }
@@ -108,7 +108,9 @@ p,li,dd{text-wrap:pretty}
   -webkit-mask:var(--t) 50% 0/240px 24px repeat-x,var(--b) 50% 100%/240px 24px repeat-x,linear-gradient(#000 0 0) 50% 50%/100% calc(100% - 46px) no-repeat;
   mask:var(--t) 50% 0/240px 24px repeat-x,var(--b) 50% 100%/240px 24px repeat-x,linear-gradient(#000 0 0) 50% 50%/100% calc(100% - 46px) no-repeat;
 }
-.hero.band{--band:var(--sky)}.hero.band::before{top:-160px}
+.hero.band{--band:var(--sky)}.hero.band::before{top:-260px}
+main{position:relative;isolation:isolate}
+main::before{content:"";position:absolute;z-index:-1;inset:0 auto -26px 50%;width:100vw;transform:translateX(-50%);background:var(--ground)}
 #for{--band:var(--sun)}#order{--band:var(--lilac)}footer{--band:var(--sky)}
 footer.band::before{-webkit-mask:var(--t) 50% 0/240px 24px repeat-x,linear-gradient(#000 0 0) 50% 100%/100% calc(100% - 23px) no-repeat;mask:var(--t) 50% 0/240px 24px repeat-x,linear-gradient(#000 0 0) 50% 100%/100% calc(100% - 23px) no-repeat}
 
