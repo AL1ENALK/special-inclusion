@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat+Brush&display=swap">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Special Inclusion","slogan":"Helping out our beloved special needs community!","description":"A non-profit organization that aims towards helping special needs people feel more comfortable in the spaces they belong.","logo":"img/logo.webp","sameAs":["https://www.instagram.com/special__inclusion/"]}
+{"@context":"https://schema.org","@type":"Organization","name":"Special Inclusion","slogan":"Helping out our beloved special needs community!","description":"A non-profit organization that aims towards helping special needs people feel more comfortable in the spaces they belong.","logo":"img/logo.webp?v=48fdeaa8","sameAs":["https://www.instagram.com/special__inclusion/"]}
 </script>
 <style>
 :root{
@@ -36,8 +36,6 @@
   --bad:#C2372F;
   --warn-bg:#FFF7E0; --warn-line:#EBD594;
   --shadow:0 1px 2px rgba(29,32,36,.05),0 8px 24px rgba(29,32,36,.06);
-  --lift:drop-shadow(0 18px 22px rgba(29,32,36,.16)) drop-shadow(0 2px 3px rgba(29,32,36,.10));
-  --lift-s:drop-shadow(0 6px 7px rgba(29,32,36,.15)) drop-shadow(0 1px 2px rgba(29,32,36,.12));
   --radius:12px;
   --sans:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --brand:#1606AC;
@@ -50,7 +48,6 @@
     --act:#ECEDEF; --act-ink:#141518; --brand:#A9A2FF; --focus:#8DB2EA; --bad:#F08A82;
     --warn-bg:#2B2615; --warn-line:#5E5126;
     --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
-    --lift:drop-shadow(0 18px 22px rgba(0,0,0,.45)) drop-shadow(0 2px 3px rgba(0,0,0,.3)); --lift-s:drop-shadow(0 6px 7px rgba(0,0,0,.4)) drop-shadow(0 1px 2px rgba(0,0,0,.3));
   }
 }
 :root[data-theme="dark"]{
@@ -59,7 +56,6 @@
   --act:#ECEDEF; --act-ink:#141518; --brand:#A9A2FF; --focus:#8DB2EA; --bad:#F08A82;
   --warn-bg:#2B2615; --warn-line:#5E5126;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
-  --lift:drop-shadow(0 18px 22px rgba(0,0,0,.45)) drop-shadow(0 2px 3px rgba(0,0,0,.3)); --lift-s:drop-shadow(0 6px 7px rgba(0,0,0,.4)) drop-shadow(0 1px 2px rgba(0,0,0,.3));
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -118,7 +114,7 @@ p,li,dd{text-wrap:pretty}
 .price-line b{font-size:1.5rem;font-weight:600}
 .price-line small{font-size:.98rem;color:var(--ink-2)}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
-.cutout{filter:var(--lift)}
+.cutout{width:calc(100% * 768 / 720);max-width:none;margin:calc(100% * -12 / 720) calc(100% * -24 / 720) calc(100% * -68 / 720)}
 .hero figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:var(--stage)}
 .hero figure img{width:100%;aspect-ratio:3/2;object-fit:cover}
 @media (max-width:860px){.hero{grid-template-columns:1fr}.hero figure{order:-1}}
@@ -136,12 +132,12 @@ section{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
 .item.wide.flip .stage{order:2}
 .chart-img{max-height:440px;width:auto;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.12)}
 .card-img{border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.12)}
-.tubes{width:min(100%,400px);filter:var(--lift-s)}
+.tubes{width:min(100% + 28px,428px);max-width:none;margin:-8px -14px -20px}
 .item.side .stage.lineup{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:end;gap:20px 26px;--k:1}
-.item.side .stage.lineup img{max-height:none;height:calc(var(--h)*var(--k)*1px);filter:var(--lift-s)}
+.item.side .stage.lineup img{max-height:none;max-width:none;height:calc((var(--h) + 28)*var(--k)*1px);margin:calc(var(--k)*-8px) calc(var(--k)*-14px) calc(var(--k)*-20px)}
 .stage.lineup i{flex-basis:100%;height:0;margin-top:-20px}
 .item.side .stage.strips{align-content:center;gap:22px}
-.item.side .stage.strips img{max-height:none;width:min(100%,400px);filter:var(--lift-s)}
+.item.side .stage.strips img{max-height:none;width:min(100%,400px);border-radius:10px;box-shadow:0 1px 3px rgba(20,22,26,.16),0 6px 14px rgba(20,22,26,.16)}
 .item.side{grid-template-rows:auto 1fr}
 .item.side .body{align-content:start}
 .item.side .stage{min-height:290px}
@@ -217,7 +213,7 @@ form{display:grid;gap:14px}
 .qty-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .stepper{display:inline-flex;align-items:stretch;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
 .stepper button{width:48px;min-height:48px;border:0;background:var(--stage);color:var(--ink);font:inherit;font-size:1.35rem;font-weight:600;cursor:pointer}
-.stepper button:hover{filter:brightness(.97)}
+.stepper button:hover{opacity:.8}
 .field .stepper input{width:86px;border:0;border-inline:1.5px solid var(--line);border-radius:0;min-height:48px;padding:0;background:var(--surface);color:var(--ink);font:inherit;font-weight:600;font-size:1.2rem;text-align:center;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
 .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .each{color:var(--ink-2);font-variant-numeric:tabular-nums}
@@ -266,7 +262,7 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="#main"><img src="img/logo-mark.webp" width="257" height="302" alt="">Special Inclusion</a>
+    <a class="brand" href="#main"><img src="img/logo-mark.webp?v=8c464db1" width="257" height="302" alt="">Special Inclusion</a>
     <nav aria-label="Main">
       <a class="hide-sm" href="#inside">What's inside</a>
       <a href="#pricing">Pricing</a>
@@ -294,7 +290,7 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
         </div>
       </div>
       <figure>
-        <img src="img/hero-photo-900.webp" srcset="img/hero-photo-900.webp 900w, img/hero-photo-1600.webp 1600w" sizes="(max-width:860px) 100vw, 600px" width="1600" height="1067" alt="Two Special Inclusion calming kits on a shelf: a clear pouch with a green zipper and a black-edged pouch, each holding a feelings chart, stickers and colorful fidget toys." fetchpriority="high">
+        <img src="img/hero-photo-900.webp?v=e7af0d3c" srcset="img/hero-photo-900.webp?v=e7af0d3c 900w, img/hero-photo-1600.webp?v=e89cbb28 1600w" sizes="(max-width:860px) 100vw, 600px" width="1600" height="1067" alt="Two Special Inclusion calming kits on a shelf: a clear pouch with a green zipper and a black-edged pouch, each holding a feelings chart, stickers and colorful fidget toys." fetchpriority="high">
       </figure>
     </div>
 
@@ -306,7 +302,7 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
       </div>
       <div class="inside">
         <article class="item wide">
-          <figure class="stage"><img class="chart-img" src="img/feelings-chart.webp" width="640" height="828" loading="lazy" alt="The “I am feeling…” chart: twelve colored faces, each with a feeling written under it."></figure>
+          <figure class="stage"><img class="chart-img" src="img/feelings-chart.webp?v=f3cffeec" width="640" height="828" loading="lazy" alt="The “I am feeling…” chart: twelve colored faces, each with a feeling written under it."></figure>
           <div class="body">
             <h3>An “I am feeling…” chart</h3>
             <p>A printed card with 12 faces, each one labeled with a feeling. When a child is too upset to talk, or doesn't use many words, they can point to a face instead. The colors group the feelings, so happy and calm faces look different from scared or angry ones.</p>
@@ -316,7 +312,7 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
         </article>
 
         <article class="item wide flip">
-          <figure class="stage"><img class="tubes" src="img/pop-tubes.webp" width="860" height="1020" loading="lazy" alt="Five stretchy pop tubes in pink, orange, yellow, blue and green."></figure>
+          <figure class="stage"><img class="tubes" src="img/pop-tubes.webp?v=ee5a5eed" width="920" height="1080" loading="lazy" alt="Five stretchy pop tubes in pink, orange, yellow, blue and green."></figure>
           <div class="body">
             <h3>Fidget toys for busy hands</h3>
             <p>Squeezing, pulling and pressing give a child something steady to focus on when a room is too loud or a moment feels like too much. Each kit has a mix of textures, so every child can find one they like.</p>
@@ -330,12 +326,12 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
 
         <article class="item side">
           <div class="stage lineup" role="img" aria-label="Five squishies with smiling faces: a blue octopus, a pink bunny, a carrot, a sleepy green cat and a yellow octopus.">
-            <img src="img/squishy-octopus-blue.webp" width="312" height="296" style="--h:118" loading="lazy" alt="">
-            <img src="img/squishy-bunny.webp" width="224" height="340" style="--h:134" loading="lazy" alt="">
-            <img src="img/squishy-carrot.webp" width="198" height="388" style="--h:150" loading="lazy" alt="">
+            <img src="img/squishy-octopus-blue.webp?v=804eff68" width="382" height="366" style="--h:118" loading="lazy" alt="">
+            <img src="img/squishy-bunny.webp?v=22c2e769" width="296" height="411" style="--h:134" loading="lazy" alt="">
+            <img src="img/squishy-carrot.webp?v=ffbf568e" width="270" height="461" style="--h:150" loading="lazy" alt="">
             <i></i>
-            <img src="img/squishy-cat.webp" width="266" height="164" style="--h:74" loading="lazy" alt="">
-            <img src="img/squishy-octopus-yellow.webp" width="312" height="292" style="--h:116" loading="lazy" alt="">
+            <img src="img/squishy-cat.webp?v=ce761318" width="328" height="226" style="--h:74" loading="lazy" alt="">
+            <img src="img/squishy-octopus-yellow.webp?v=50cd0440" width="382" height="362" style="--h:116" loading="lazy" alt="">
           </div>
           <div class="body">
             <h3>Squishies to squeeze</h3>
@@ -345,11 +341,11 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
 
         <article class="item side">
           <div class="stage lineup" role="img" aria-label="Four stickers: a duck in a yellow raincoat, a koala holding a heart, a honeybee on honeycomb and a grumpy toad.">
-            <img src="img/sticker-duck.webp" width="306" height="340" style="--h:136" loading="lazy" alt="">
-            <img src="img/sticker-koala.webp" width="358" height="340" style="--h:132" loading="lazy" alt="">
+            <img src="img/sticker-duck.webp?v=e50b6e09" width="376" height="410" style="--h:136" loading="lazy" alt="">
+            <img src="img/sticker-koala.webp?v=180f4d27" width="430" height="413" style="--h:132" loading="lazy" alt="">
             <i></i>
-            <img src="img/sticker-bee.webp" width="352" height="340" style="--h:132" loading="lazy" alt="">
-            <img src="img/sticker-toad.webp" width="334" height="340" style="--h:132" loading="lazy" alt="">
+            <img src="img/sticker-bee.webp?v=756fa543" width="424" height="413" style="--h:132" loading="lazy" alt="">
+            <img src="img/sticker-toad.webp?v=b1374d54" width="406" height="413" style="--h:132" loading="lazy" alt="">
           </div>
           <div class="body">
             <h3>Stickers to keep</h3>
@@ -359,8 +355,8 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
 
         <article class="item side">
           <div class="stage strips">
-            <img src="img/strip-galaxy.webp" width="800" height="176" loading="lazy" alt="A blue and purple strip with a sparkly, bumpy surface.">
-            <img src="img/strip-shapes.webp" width="800" height="196" loading="lazy" alt="A bumpy strip with orange, teal, yellow and maroon shapes.">
+            <img src="img/strip-galaxy.webp?v=1f974402" width="786" height="162" loading="lazy" alt="A blue and purple strip with a sparkly, bumpy surface.">
+            <img src="img/strip-shapes.webp?v=76400a94" width="786" height="182" loading="lazy" alt="A bumpy strip with orange, teal, yellow and maroon shapes.">
           </div>
           <div class="body">
             <h3>Textured strips to rub</h3>
@@ -369,7 +365,7 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
         </article>
 
         <article class="item side">
-          <figure class="stage"><img class="card-img" src="img/help-card.webp" width="700" height="394" loading="lazy" alt="The Calming Kit help card with hotline numbers and a Warren County Victim Services QR code."></figure>
+          <figure class="stage"><img class="card-img" src="img/help-card.webp?v=379702f0" width="700" height="394" loading="lazy" alt="The Calming Kit help card with hotline numbers and a Warren County Victim Services QR code."></figure>
           <div class="body">
             <h3>A help card, for older kids</h3>
             <p>Our larger pouches carry a card for teens and the adults with them. It has a QR code for Warren County Victim Services and free hotlines, including:</p>
@@ -424,7 +420,7 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
           </div>
         </div>
         <figure>
-          <img class="cutout" src="img/kits-group.webp" width="720" height="1144" loading="lazy" alt="Five calming kits together, in clear frosted pouches and smaller black-edged pouches.">
+          <img class="cutout" src="img/kits-group.webp?v=b87f23c4" width="768" height="1224" loading="lazy" alt="Five calming kits together, in clear frosted pouches and smaller black-edged pouches.">
           <figcaption class="small">Pouch sizes and colors vary. Every kit is the same price.</figcaption>
         </figure>
       </div>
@@ -590,7 +586,7 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
 
   <footer>
     <div class="about">
-      <img src="img/logo.webp" width="257" height="327" loading="lazy" alt="Special Inclusion logo: kids standing on a globe with a red heart.">
+      <img src="img/logo.webp?v=48fdeaa8" width="257" height="327" loading="lazy" alt="Special Inclusion logo: kids standing on a globe with a red heart.">
       <p><b>Special Inclusion</b>A non-profit helping people with special needs feel more comfortable in the spaces they belong.</p>
     </div>
     <div style="display:grid;gap:4px;justify-items:start">
