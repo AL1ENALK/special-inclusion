@@ -152,7 +152,7 @@ section{padding-block:clamp(60px,8vw,100px)}
 /* what's inside */
 .inside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .item{background:var(--c);border-radius:var(--radius);display:grid}
-.item:nth-child(1){--c:var(--sun)}.item:nth-child(2){--c:var(--lilac)}.item:nth-child(3){--c:var(--sky)}.item:nth-child(4){--c:var(--pink)}.item:nth-child(5){--c:var(--peach)}.item:nth-child(6){--c:var(--sky)}
+.item:nth-child(1){--c:var(--sun)}.item:nth-child(2){--c:var(--pink)}.item:nth-child(3){--c:var(--lilac)}.item:nth-child(4){--c:var(--sky)}.item:nth-child(5){--c:var(--pink)}.item:nth-child(6){--c:var(--peach)}.item:nth-child(7){--c:var(--sky)}
 .item .stage{margin:0;display:grid;place-items:center;padding:clamp(20px,3vw,32px)}
 .item .body{display:grid;gap:12px;align-content:center;padding:clamp(22px,3vw,34px)}
 .item .body > p{color:var(--ink-2)}
@@ -172,6 +172,7 @@ section{padding-block:clamp(60px,8vw,100px)}
 .item.side .body{padding-top:20px}
 .item.side .stage.lineup{min-height:380px}
 .item.side .stage img{max-height:200px;width:auto}
+.item.side .stage .card-img{max-height:none;width:min(100%,400px)}
 @media (max-width:560px){.item.side .stage{min-height:240px}.item.side .stage.lineup{--k:.86;gap:18px 14px;min-height:320px}}
 @media (max-width:359px){.item.side .stage.lineup{--k:.7;gap:16px 10px;min-height:270px}}
 .feel-words{font-size:.98rem;color:var(--ink-2)}
@@ -194,7 +195,6 @@ section{padding-block:clamp(60px,8vw,100px)}
   .inside{grid-template-columns:1fr}
   .item.wide{grid-template-columns:1fr}
   .item.wide.flip .stage{order:0}
-  .chart-img{max-height:380px}
   .steps{grid-template-columns:1fr}
 }
 
@@ -342,7 +342,7 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
       </div>
       <div class="inside">
         <article class="item wide">
-          <figure class="stage"><img class="chart-img" src="img/feelings-chart.webp?v=f3cffeec" width="640" height="828" loading="lazy" alt="The “I am feeling…” chart: twelve colored faces, each with a feeling written under it."></figure>
+          <figure class="stage"><img class="chart-img" src="img/feelings-chart-2.webp?v=4ddcbd6f" width="758" height="977" loading="lazy" alt="The “I am feeling…” chart: twelve colored faces, each with a feeling written under it."></figure>
           <div class="body">
             <h3>An “I am feeling…” chart</h3>
             <p>A printed card with 12 faces, each one labeled with a feeling. When a child is too upset to talk, or doesn't use many words, they can point to a face instead. The colors group the feelings, so happy and calm faces look different from scared or angry ones.</p>
@@ -352,6 +352,15 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
         </article>
 
         <article class="item wide flip">
+          <figure class="stage"><img class="chart-img" src="img/communication-card.webp?v=c9ddcad1" width="783" height="1003" loading="lazy" alt="The communication card: a grid of eleven words, each with a drawing of its sign."></figure>
+          <div class="body">
+            <h3>A communication card</h3>
+            <p>Some kits also have this card. It shows 11 everyday words, each with a picture of how to sign it. A child who doesn't use many words can point to what they need, or copy the sign.</p>
+            <p class="feel-words"><b>The 11 words:</b> yes, no, thank you, help, okay, space, hurt, home, hungry, hot and cold.</p>
+          </div>
+        </article>
+
+        <article class="item wide">
           <figure class="stage"><img class="tubes" src="img/pop-tubes.webp?v=ee5a5eed" width="920" height="1080" loading="lazy" alt="Five stretchy pop tubes in pink, orange, yellow, blue and green."></figure>
           <div class="body">
             <h3>Fidget toys for busy hands</h3>
@@ -405,20 +414,15 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
         </article>
 
         <article class="item side">
-          <figure class="stage"><img class="card-img" src="img/help-card.webp?v=379702f0" width="700" height="394" loading="lazy" alt="The Calming Kit help card with hotline numbers and a Warren County Victim Services QR code."></figure>
+          <figure class="stage"><img class="card-img" src="img/base-label.webp?v=d14ca931" width="1000" height="567" loading="lazy" alt="Our standard label. It says: Calming Kit. Helping out our beloved special needs community! Find us on Instagram, @special__inclusion."></figure>
           <div class="body">
-            <h3>A help card, for older kids</h3>
-            <p>Our larger pouches carry a card for teens and the adults with them. It has a QR code for Warren County Victim Services and free hotlines, including:</p>
-            <ul class="kit-list nums">
-              <li><b>988</b> Suicide &amp; Crisis Lifeline</li>
-              <li><b>888-373-7888</b> Human Trafficking Hotline</li>
-              <li><b>800-662-4357</b> Substance use helpline</li>
-            </ul>
+            <h3>Labels you can customize</h3>
+            <p>This is our standard label. If you're ordering for a school, department or group, we can make one just for you, with your own wording, helpful phone numbers or a QR code. Tell us what you'd like in your order notes.</p>
           </div>
         </article>
       </div>
 
-      <p class="note"><b>Some kits also have a picture card</b> with words like <i>yes</i>, <i>no</i>, <i>help</i>, <i>okay</i> and <i>thank you</i>, so a child who talks with pictures can ask for what they need. We pack every kit by hand, so the toys, stickers and pouch colors change from kit to kit.</p>
+      <p class="note"><b>No two kits are quite the same.</b> We pack every kit by hand, so the toys, stickers and pouch colors change from kit to kit.</p>
 
       <div class="using">
         <h3>Using a kit</h3>
@@ -499,7 +503,7 @@ footer .about b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px
             </div>
             <div class="field">
               <label for="o-notes">Anything we should know? <span class="opt">(optional)</span></label>
-              <textarea id="o-notes" name="notes" placeholder="Allergies (like latex), ages of the kids, colors you'd like…"></textarea>
+              <textarea id="o-notes" name="notes" placeholder="Allergies (like latex), ages of the kids, what you'd like on your label…"></textarea>
             </div>
           </div>
 
